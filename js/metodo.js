@@ -44,6 +44,10 @@ const distCruz=s=>tabelaCruz()[chCruz(s)];
 function resolveCruz(s){const o=[];let d=distCruz(s);while(d>0){for(const m of MV){const t=giro(s,m);if(distCruz(t)===d-1){o.push(m);s=t;d--;break}}}return o}
 // do estado atual (rótulos) até a base de que o padrão precisa: resolve só o necessário, sem desmontar o que já serve
 function caminho(l,it){const serve=it.t==='f2l'?temF2L:it.t==='pll'?montado:temOLL,segs=[];if(!serve(cores(l)))for(const p of resolve(cores(l))){segs.push({nome:p.nome,m:p.m});l=roda(l,p.m);if(serve(cores(l)))break}return{segs,base:l}}
+// o cubo já está neste padrão? devolve o giro do topo que falta ('' se nenhum) ou null
+function jaEsta(l,it){for(const u of MU){const t=u?giro(l,u):l,s=cores(t);if(meta(it)(s))return null;if(meta(it)(cores(roda(t,it.alg))))return u}return null}
+// a própria sequência, feita no cubo resolvido, forma o padrão? então dá para repetir sem preparar
+const VAIVEM={},vaivem=it=>VAIVEM[it.id]??=jaEsta(roda(IDENT,it.alg),it)!==null;
 // giros que levam o cubo, como está, a uma cruz de exatamente n giros
 function levaCruz(l,n){const s=cores(l),d=distCruz(s);if(d===n)return[];if(d===0){for(;;){const e=casoCruz(n);if(distCruz(roda(s,e))===n)return e}}for(let k=1;k<9;k++)for(let i=0;i<500;i++){const e=embaralha(k);if(distCruz(roda(s,e))===n)return e}return embaralha(8)}
 const limpa=a=>{const o=[];for(const t of a){const l=o[o.length-1];if(l&&face(l)===face(t)){o.pop();const r=tok(face(t),voltas(l)+voltas(t));if(r)o.push(r)}else o.push(t)}return o};
