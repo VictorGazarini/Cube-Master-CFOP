@@ -16,7 +16,9 @@ const AG=[0,1].map(d=>[forma(d,.07),forma(d,0)]),pt=new THREE.MeshBasicMaterial(
 c.seta=t=>{setas.clear();sujo=true;if(!t)return;pulso=1.2;const[a,ls,d]=T[face(t)],q=voltas(t),n=v3(a===2?[0,1,0]:[0,0,1]),w=new THREE.Vector3().setComponent(a,d*(q===3?-1:1));for(const k of ls){const p=new THREE.Vector3().setComponent(a,k),dir=new THREE.Vector3().crossVectors(w,n).normalize(),y=new THREE.Vector3().crossVectors(n,dir),o=new THREE.Group();o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(dir,y,n));p.addScaledVector(n,1.6-p.dot(n));o.position.copy(p);o.userData={o:p.clone(),dir};AG[q===2?1:0].forEach((G,i)=>{const m=new THREE.Mesh(G,i?br:pt);m.position.z=i*.02;o.add(m)});setas.add(o)}};
 const pega=(a,ls)=>{for(const k in cub)if(ls.includes(+k.split(',')[a]))pivot.add(cub[k])},larga=()=>{for(const k in cub)spin.add(cub[k]);pivot.rotation.set(0,0,0)};
 const roda3=(ms,fn,fim)=>act={t:0,ms:calmo?Math.min(ms,60):ms,fn,fim};
-c.conclui=()=>{if(g&&g.ax){larga();setas.visible=true}g=null;if(act){const a=act;act=null;a.fn(1);a.fim()}};
+// mostra o giro, volta e repete, sem mudar o cubo
+c.previa=t=>{if(calmo||!t)return;const[a,ls,d]=T[face(t)],q=voltas(t),to=d*(q===3?-1:q)*H,s=x=>x<=0?0:x>=1?1:x*x*(3-2*x);let n=0;const vai=()=>{if(c.demo!==t||n++>5)return;pega(a,ls);roda3(q===2?3100:2700,x=>pivot.rotation[AX[a]]=to*(s((x-.16)/.34)-s((x-.7)/.2)),larga);act.reto=1;act.depois=vai};c.conclui();c.demo=t;vai()};
+c.conclui=()=>{c.demo=null;if(g&&g.ax){larga();setas.visible=true}g=null;if(act){const a=act;act=null;a.fn(1);a.fim()}};
 c.set=(l,visto)=>{c.conclui();c.l=l;c.visto=visto;c.seta('');pinta()};
 c.casa=()=>{vy=vp=0;aim={y:0,p:HP}};c.olha=(p,y=0)=>{vy=vp=0;aim={y,p}};c.embaixo=()=>pitch<0;
 c.gira=(t,ms=170)=>{c.conclui();const[a,ls,d]=T[face(t)],q=voltas(t),to=d*(q===3?-1:q)*H;setas.visible=false;pega(a,ls);return new Promise(r=>roda3(ms*(q===2?1.4:1),x=>pivot.rotation[AX[a]]=to*x,()=>{larga();setas.visible=true;c.l=giro(c.l,t);pinta();r()}))};
@@ -39,7 +41,7 @@ const desenha=()=>{sujo=false;c.tag.visible=pitch>.1;tilt.rotation.x=pitch+op;sp
 const tam=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,-.1,10.2/Math.min(1,w/h));cam.updateProjectionMatrix();desenha()};
 const ro=new ResizeObserver(tam);ro.observe(cv);tam();pinta();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',pinta);
 let ult=0;const laco=t=>{requestAnimationFrame(laco);const dt=Math.min(.05,(t-ult)/1000);ult=t;if(!cv.clientWidth)return;
- if(act){act.t+=dt*1000;const x=Math.min(1,act.t/act.ms);if(x<1)act.fn(1-(1-x)**3);else c.conclui();sujo=true}
+ if(act){act.t+=dt*1000;const x=Math.min(1,act.t/act.ms);if(x<1)act.fn(act.reto?x:1-(1-x)**3);else if(act.depois){const k=act;act=null;k.fn(1);k.fim();k.depois()}else c.conclui();sujo=true}
  if(aim){const k=1-Math.exp(-dt*10);yaw+=(aim.y-yaw)*k;pitch+=(aim.p-pitch)*k;sujo=true;if(Math.abs(aim.y-yaw)+Math.abs(aim.p-pitch)<.002){yaw=aim.y;pitch=aim.p;aim=null}}
  else if(!g&&Math.abs(vy)+Math.abs(vp)>.02){yaw+=vy*dt;pitch=Math.max(-1.4,Math.min(1.4,pitch+vp*dt));vy*=Math.exp(-dt*7);vp*=Math.exp(-dt*7);sujo=true}
  if(c.calmo&&!g&&!aim&&!calmo&&(meio=!meio)){oy=Math.sin(t/2600)*.16;op=Math.sin(t/3900)*.05;sujo=true}else if(!c.calmo&&(oy||op)){oy*=.9;op*=.9;if(Math.abs(oy)+Math.abs(op)<.002)oy=op=0;sujo=true}

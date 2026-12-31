@@ -8,7 +8,7 @@ Treino de foco para o método CFOP do cubo mágico 3x3. Instala no celular, func
 
 ## O que faz
 
-- **Treinar:** monta o treino do dia. Revisa o que está para esquecer e ensina padrões novos, em 5 etapas: chegar no padrão, entender, fazer junto, repetir e fazer sem olhar.
+- **Treinar:** monta o treino do dia. Revisa o que está para esquecer e ensina padrões novos, passo a passo: como chegar no padrão com o cubo na mão, entender, resolver junto, repetir e fazer sem olhar. Cada giro aparece em desenho, em palavras e demonstrado no cubo.
 - **Padrões:** 41 pares de F2L, 57 OLL e 21 PLL, cada um treinável sozinho. A cruz tem níveis de 3 a 7 giros, com a solução mínima.
 - **Escanear cubo:** mostra cada face para a câmera, que captura sozinha, e segue a montagem giro por giro. As imagens são lidas no aparelho e não são salvas nem enviadas.
 - **Cronômetro:** com melhor tempo e médias de 5 e de 12.

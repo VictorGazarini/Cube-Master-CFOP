@@ -32,7 +32,7 @@ function ver(it){if(it.t==='cruz')return'';const s=cores(caso(it).l);
  if(it.t!=='pll'){const d=cu.length===4?'Cruz amarela':cu.length===0?'Só o centro':(cu.includes('UB')===cu.includes('UF'))?`Linha ${cu.includes('UL')?'deitada':'em pé'}`:`L ${cu.includes('UB')?'atrás':'na frente'}, à ${cu.includes('UL')?'esquerda':'direita'}`;return it.t==='eo'?d+'. Ignora as quinas.':`${d}, ${qu===0?'nenhuma quina amarela':qu===1?'1 quina amarela':qu+' quinas amarelas'} em cima.`}
  const LR={F:['UFL','UFR','frente'],R:['UFR','UBR','direita'],B:['UBR','UBL','trás'],L:['UBL','UFL','esquerda']},r={barra:[],farol:[],bloco:[]};
  for(const f in LR){const[a,b,n]=LR[f],x=s[at(a,f)],y=s[at('U'+f,f)],z=s[at(b,f)];if(x===y&&y===z)r.barra.push(n);else if(x===z)r.farol.push(n);else if(x===y||y===z)r.bloco.push(n)}
- const j=(a,s1)=>a.length?`${s1}: ${a.join(', ')}. `:'';return(j(r.barra,'Lado pronto')+j(r.farol,'Faróis')+j(r.bloco,'Bloco de dois')||'Nenhum lado tem duas cores juntas. ').trim()}
+ const j=a=>a.map(n=>n==='trás'?'atrás':n==='frente'?'na frente':'na '+n).join(' e ').replace(/ e (?=.* e )/g,', '),t=[];if(r.barra.length)t.push(`Lado pronto ${j(r.barra)}: as três peças de cima são iguais.`);if(r.farol.length)t.push(`Faróis ${j(r.farol)}: as duas quinas de cima têm a mesma cor.`);if(r.bloco.length)t.push(`Par ${j(r.bloco)}: duas peças vizinhas iguais.`);return t.join(' ')||'Nenhum lado tem duas peças de cima iguais.'}
 const blocos=a=>{const o=[];a.replace(/\(([^)]*)\)|(\S+)/g,(_,g,t)=>{o.push(g?g.split(' '):[t])});return o};
 // ---------- cruz: distância exata até a cruz pronta, para as 190 mil posições ----------
 const CB=['F','R','B','L'].map(f=>at('D'+f,'D')),MV=[];for(const f of'URFLDB')for(const q of[1,3,2])MV.push(tok(f,q));
