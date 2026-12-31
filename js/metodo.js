@@ -42,6 +42,10 @@ function tabelaCruz(){if(CT)return CT;CT=new Int8Array(24**4).fill(-1);const k0=
 const chCruz=s=>['F','R','B','L'].map(f=>{const c=centro(s,f);return IDENT.find(i=>s[i]==='w'&&EN[i]>=0&&s[PECAS[FL[i].p].find(j=>j!==i)]===c)}).reduce((k,i)=>k*24+EN[i],0);
 const distCruz=s=>tabelaCruz()[chCruz(s)];
 function resolveCruz(s){const o=[];let d=distCruz(s);while(d>0){for(const m of MV){const t=giro(s,m);if(distCruz(t)===d-1){o.push(m);s=t;d--;break}}}return o}
+// do estado atual (rótulos) até a base de que o padrão precisa: resolve só o necessário, sem desmontar o que já serve
+function caminho(l,it){const serve=it.t==='f2l'?temF2L:it.t==='pll'?montado:temOLL,segs=[];if(!serve(cores(l)))for(const p of resolve(cores(l))){segs.push({nome:p.nome,m:p.m});l=roda(l,p.m);if(serve(cores(l)))break}return{segs,base:l}}
+// giros que levam o cubo, como está, a uma cruz de exatamente n giros
+function levaCruz(l,n){const s=cores(l),d=distCruz(s);if(d===n)return[];if(d===0){for(;;){const e=casoCruz(n);if(distCruz(roda(s,e))===n)return e}}for(let k=1;k<9;k++)for(let i=0;i<500;i++){const e=embaralha(k);if(distCruz(roda(s,e))===n)return e}return embaralha(8)}
 const limpa=a=>{const o=[];for(const t of a){const l=o[o.length-1];if(l&&face(l)===face(t)){o.pop();const r=tok(face(t),voltas(l)+voltas(t));if(r)o.push(r)}else o.push(t)}return o};
 function embaralha(n=20){const o=[];while(o.length<n){const f='URFDLB'[Math.random()*6|0],a=o[o.length-1],b=o[o.length-2];if(a&&face(a)===f||b&&face(b)===f&&T[f][0]===T[face(a)][0])continue;o.push(tok(f,1+(Math.random()*3|0)))}return o}
 // embaralhamento em que a cruz ótima tem exatamente n giros

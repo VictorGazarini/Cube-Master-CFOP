@@ -1,5 +1,5 @@
 // Guarda o app inteiro no aparelho. Mudou algum arquivo? Troca a VERSAO, senão os celulares continuam na antiga.
-const VERSAO='1.1.0',NOME='cube-master-'+VERSAO;
+const VERSAO='1.2.0',NOME='cube-master-'+VERSAO;
 const TUDO=['./','manifest.webmanifest','vendor/three.min.js','fontes/michroma.woff2','fontes/geist.woff2','icones/marca.svg','icones/icone-192.png','icones/icone-512.png',...['cubo','casos','metodo','leitura','cena','app'].map(f=>`js/${f}.js`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NOME).then(c=>c.addAll(TUDO.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('cube-master-')&&n!==NOME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
